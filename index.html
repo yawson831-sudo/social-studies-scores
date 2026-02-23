@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Studies Scores</title>
 <style>
-/* ==== BODY & BACKGROUND ==== */
+/* === BODY & BACKGROUND === */
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg,#0f0f0f,#1c1c1c);
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -21,20 +21,20 @@ body {
 }
 
 @keyframes gradientAnim {
-  0% {background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* ==== HEADER ==== */
+/* === HEADER === */
 h1 {
-  color:#e50914;
-  font-size:2em;
-  margin-bottom:15px;
-  text-shadow:0 0 8px #e50914;
+  color: #e50914;
+  font-size: 2em;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px #e50914;
 }
 
-/* ==== INPUT & BUTTON ==== */
+/* === INPUT & BUTTON === */
 input, button {
   padding: 15px;
   margin: 10px 0;
@@ -45,17 +45,26 @@ input, button {
   max-width: 300px;
   box-shadow: 0 0 10px rgba(255,0,0,0.4);
 }
-input { background:#1c1c1c; color:#fff; }
+
+input {
+  background: #1c1c1c;
+  color: #fff;
+}
+
 button {
   background: linear-gradient(45deg,#e50914,#ff4b2b);
-  color:#fff;
+  color: #fff;
   font-weight: bold;
-  cursor:pointer;
-  transition:0.3s;
+  cursor: pointer;
+  transition: 0.3s;
 }
-button:hover { transform:scale(1.05); box-shadow:0 0 15px #ff4b2b; }
 
-/* ==== RESULT CARD ==== */
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff4b2b;
+}
+
+/* === RESULT CARD === */
 .card {
   background: #1c1c1c;
   margin-top: 20px;
@@ -64,36 +73,70 @@ button:hover { transform:scale(1.05); box-shadow:0 0 15px #ff4b2b; }
   width: 90%;
   max-width: 400px;
   box-shadow: 0 8px 25px rgba(0,0,0,0.7);
-  transition:0.3s;
+  transition: 0.3s;
   position: relative;
 }
-.card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.9); }
-.card h2 { margin-top:0; margin-bottom:15px; font-size:1.5em; text-shadow:0 0 5px #ff4b2b; }
-.card table { width:100%; border-collapse: collapse; }
-th, td { padding:12px; text-align:left; font-size:1em; }
-th { background:#e50914; border-radius:8px 8px 0 0; color:#fff; }
 
-/* ==== GRADES ==== */
-.A{color:#00ff99;font-weight:bold;}
-.B{color:#66ccff;font-weight:bold;}
-.C{color:#ffcc66;font-weight:bold;}
-.D{color:#ff9966;font-weight:bold;}
-.E{color:#ff6666;font-weight:bold;}
-.F{color:#ff0000;font-weight:bold;}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.9);
+}
 
-/* ==== MEDALS ==== */
-.medal{font-size:1.4em;}
-.medal.gold{color:#FFD700;animation:shine 1.5s infinite;}
-.medal.silver{color:#C0C0C0;}
-.medal.bronze{color:#CD7F32;}
-@keyframes shine{0%,100%{text-shadow:0 0 5px #FFD700;}50%{text-shadow:0 0 20px #FFD700;}}
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+  text-shadow: 0 0 5px #ff4b2b;
+}
 
-#error{color:#ff4444;font-weight:bold;margin-top:20px;text-shadow:0 0 5px #ff4444;}
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+}
 
-@media(max-width:480px){
-  h1{font-size:1.8em;}
-  input,button{font-size:16px;padding:12px;}
-  th,td{padding:10px;font-size:0.95em;}
+th, td {
+  padding: 12px;
+  text-align: left;
+  font-size: 1em;
+}
+
+th {
+  background: #e50914;
+  border-radius: 8px 8px 0 0;
+  color: #fff;
+}
+
+/* === GRADES === */
+.A { color: #00ff99; font-weight: bold; }
+.B { color: #66ccff; font-weight: bold; }
+.C { color: #ffcc66; font-weight: bold; }
+.D { color: #ff9966; font-weight: bold; }
+.E { color: #ff6666; font-weight: bold; }
+.F { color: #ff0000; font-weight: bold; }
+
+/* === MEDALS === */
+.medal { font-size: 1.4em; }
+.medal.gold { color: #FFD700; animation: shine 1.5s infinite; }
+.medal.silver { color: #C0C0C0; }
+.medal.bronze { color: #CD7F32; }
+
+@keyframes shine {
+  0%, 100% { text-shadow: 0 0 5px #FFD700; }
+  50% { text-shadow: 0 0 20px #FFD700; }
+}
+
+#error {
+  color: #ff4444;
+  font-weight: bold;
+  margin-top: 20px;
+  text-shadow: 0 0 5px #ff4444;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 480px) {
+  h1 { font-size: 1.8em; }
+  input, button { font-size: 16px; padding: 12px; }
+  th, td { padding: 10px; font-size: 0.95em; }
 }
 </style>
 </head>
@@ -160,22 +203,22 @@ students.sort((a,b) => b.score - a.score);
 let currentPos = 1;
 let lastScore = null;
 students.forEach((s,index)=>{
-  if(s.score !== lastScore) currentPos = index + 1;
-  lastScore = s.score;
-  s.position = currentPos;
+  if(s.score!==lastScore) currentPos=index+1;
+  lastScore=s.score;
+  s.position=currentPos;
 });
 
 // ===== CHECK SCORE FUNCTION =====
 function checkScore() {
-  const input = document.getElementById("indexInput").value.trim().toUpperCase();
-  const student = students.find(s => s.index === input);
-  const resultDiv = document.getElementById("result");
+  const input=document.getElementById("indexInput").value.trim().toUpperCase();
+  const student=students.find(s=>s.index===input);
+  const resultDiv=document.getElementById("result");
 
   if(student){
     let medal="";
-    if(student.position === 1) medal = '<span class="medal gold">🥇</span>';
-    else if(student.position === 2) medal = '<span class="medal silver">🥈</span>';
-    else if(student.position === 3) medal = '<span class="medal bronze">🥉</span>';
+    if(student.position===1) medal='<span class="medal gold">🥇</span>';
+    else if(student.position===2) medal='<span class="medal silver">🥈</span>';
+    else if(student.position===3) medal='<span class="medal bronze">🥉</span>';
 
     resultDiv.innerHTML=`
       <div class="card">
@@ -189,7 +232,7 @@ function checkScore() {
         </table>
       </div>`;
   }else{
-    resultDiv.innerHTML = '<div id="error">❌ Index not found. Check again!</div>';
+    resultDiv.innerHTML='<div id="error">❌ Index not found. Check again!</div>';
   }
 }
 </script>
