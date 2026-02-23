@@ -3,204 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Studies Results</title>
+<title>Social Studies Scores</title>
 <style>
+/* ==== BODY & BACKGROUND ==== */
 body {
-    background: #0f0f0f;
-    color: #fff;
-    font-family: 'Segoe UI', sans-serif;
-    padding: 20px;
-    text-align: center;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0f0f0f,#1c1c1c);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-size: 400% 400%;
+  animation: gradientAnim 15s ease infinite;
 }
 
+@keyframes gradientAnim {
+  0% {background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ==== HEADER ==== */
 h1 {
-    color: #e50914;
-    font-size: 2em;
-    margin-bottom: 10px;
-    text-shadow: 0 0 5px #e50914;
+  color:#e50914;
+  font-size:2em;
+  margin-bottom:15px;
+  text-shadow:0 0 8px #e50914;
 }
 
+/* ==== INPUT & BUTTON ==== */
 input, button {
-    padding: 14px;
-    margin: 10px 0;
-    border-radius: 10px;
-    border: none;
-    font-size: 16px;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  width: 80%;
+  max-width: 300px;
+  box-shadow: 0 0 10px rgba(255,0,0,0.4);
 }
-
-input {
-    width: 80%;
-    max-width: 300px;
-}
-
+input { background:#1c1c1c; color:#fff; }
 button {
-    width: 80%;
-    max-width: 300px;
-    background: linear-gradient(45deg,#e50914,#ff4b2b);
-    color: #fff;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
+  background: linear-gradient(45deg,#e50914,#ff4b2b);
+  color:#fff;
+  font-weight: bold;
+  cursor:pointer;
+  transition:0.3s;
 }
+button:hover { transform:scale(1.05); box-shadow:0 0 15px #ff4b2b; }
 
-button:hover {
-    transform: scale(1.05);
-}
-
+/* ==== RESULT CARD ==== */
 .card {
-    background: #1c1c1c;
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 400px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-    transition: 0.3s;
+  background: #1c1c1c;
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+  transition:0.3s;
+  position: relative;
 }
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.9); }
+.card h2 { margin-top:0; margin-bottom:15px; font-size:1.5em; text-shadow:0 0 5px #ff4b2b; }
+.card table { width:100%; border-collapse: collapse; }
+th, td { padding:12px; text-align:left; font-size:1em; }
+th { background:#e50914; border-radius:8px 8px 0 0; color:#fff; }
 
-.card:hover {
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-}
+/* ==== GRADES ==== */
+.A{color:#00ff99;font-weight:bold;}
+.B{color:#66ccff;font-weight:bold;}
+.C{color:#ffcc66;font-weight:bold;}
+.D{color:#ff9966;font-weight:bold;}
+.E{color:#ff6666;font-weight:bold;}
+.F{color:#ff0000;font-weight:bold;}
 
-.card table {
-    width: 100%;
-    border-collapse: collapse;
-}
+/* ==== MEDALS ==== */
+.medal{font-size:1.4em;}
+.medal.gold{color:#FFD700;animation:shine 1.5s infinite;}
+.medal.silver{color:#C0C0C0;}
+.medal.bronze{color:#CD7F32;}
+@keyframes shine{0%,100%{text-shadow:0 0 5px #FFD700;}50%{text-shadow:0 0 20px #FFD700;}}
 
-th, td {
-    padding: 12px;
-    text-align: left;
-    font-size: 1em;
-}
+#error{color:#ff4444;font-weight:bold;margin-top:20px;text-shadow:0 0 5px #ff4444;}
 
-th {
-    background: #e50914;
-    color: white;
-    border-radius: 8px 8px 0 0;
-}
-
-.A { color: #00ff99; font-weight: bold; }
-.B { color: #66ccff; font-weight: bold; }
-.C { color: #ffcc66; font-weight: bold; }
-.D { color: #ff9966; font-weight: bold; }
-.E { color: #ff6666; font-weight: bold; }
-.F { color: #ff0000; font-weight: bold; }
-
-.medal {
-    font-size: 1.2em;
-}
-.medal.gold { color: #FFD700; }
-.medal.silver { color: #C0C0C0; }
-.medal.bronze { color: #CD7F32; }
-
-#error {
-    color: #ff4444;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-/* Mobile tweaks */
-@media (max-width: 480px) {
-    h1 { font-size: 1.8em; }
-    input, button { font-size: 16px; padding: 12px; }
-    th, td { padding: 10px; font-size: 0.95em; }
+@media(max-width:480px){
+  h1{font-size:1.8em;}
+  input,button{font-size:16px;padding:12px;}
+  th,td{padding:10px;font-size:0.95em;}
 }
 </style>
 </head>
 <body>
 
-<h1>🎓 Social Studies Results</h1>
-<p>Enter your <strong>Index Number</strong> to check your score:</p>
-<input type="text" id="indexInput" placeholder="e.g., S001">
+<h1>🎓 Social Studies Scores</h1>
+<input type="text" id="indexInput" placeholder="Enter Index e.g., S001">
 <br>
 <button onclick="checkScore()">Check Score</button>
 
 <div id="result"></div>
 
 <script>
+// ===== STUDENTS ARRAY =====
 const students = [
   {index: "S001", name: "Kweku Yawson", score: 100, grade: "A"},
   {index: "S002", name: "Jonathan Peprah Twumasi", score: 100, grade: "A"},
-  {index: "S003", name: "Sameulla Abrokwah", score: 90, grade: "A"},
-  {index: "S004", name: "Emelia Appiah Book", score: 90, grade: "A"},
-  {index: "S005", name: "Kofihe Maureen Boadzohi", score: 85, grade: "A"},
-  {index: "S006", name: "Nimfa Gifty Owusua", score: 85, grade: "A"},
-  {index: "S007", name: "Agyekum Kofi Papa Bennie", score: 85, grade: "A"},
-  {index: "S008", name: "Mensah Awefa Jimenyo", score: 85, grade: "A"},
-  {index: "S009", name: "Stepahny Armah", score: 85, grade: "A"},
-  {index: "S010", name: "Benedicta Abrokwah", score: 85, grade: "A"},
-  {index: "S011", name: "Nicky Nana Aba Yeboah", score: 85, grade: "A"},
-  {index: "S012", name: "Ayim Obed Osarfo Antwi", score: 80, grade: "B"},
-  {index: "S013", name: "Loretta Adwoa Akosah Afful", score: 80, grade: "B"},
-  {index: "S014", name: "Zakaria Adam", score: 80, grade: "B"},
-  {index: "S015", name: "Kelvin Essandoh", score: 75, grade: "B"},
-  {index: "S016", name: "Kyei Prince", score: 75, grade: "B"},
-  {index: "S017", name: "Polycarp Oseu Ahiable", score: 75, grade: "B"},
-  {index: "S018", name: "Ennison Daniel", score: 75, grade: "B"},
-  {index: "S019", name: "Danful Gifty", score: 70, grade: "B"},
-  {index: "S020", name: "Money Otoo-Kontoh Godwin", score: 70, grade: "B"},
-  {index: "S021", name: "Charles Kweku Ashiatur", score: 70, grade: "B"},
-  {index: "S022", name: "Adams Jack", score: 70, grade: "B"},
-  {index: "S023", name: "Mavis Fayah Chris Agyei", score: 70, grade: "B"},
-  {index: "S024", name: "Angela Larbi", score: 65, grade: "C"},
-  {index: "S025", name: "Mavis Nkansah", score: 65, grade: "C"},
-  {index: "S026", name: "Kelvin Antwi", score: 65, grade: "C"},
-  {index: "S027", name: "Angelo Ashalleyb", score: 65, grade: "C"},
-  {index: "S028", name: "Abekah Josephine", score: 60, grade: "C"},
-  {index: "S029", name: "Michael Akomani", score: 60, grade: "C"},
-  {index: "S030", name: "Darko Angela", score: 60, grade: "C"},
-  {index: "S031", name: "Nkansah Seth", score: 60, grade: "C"},
-  {index: "S032", name: "Majah Clement Nilimocha", score: 60, grade: "C"},
-  {index: "S033", name: "Promise Portia", score: 55, grade: "D"},
-  {index: "S034", name: "Marietta Paintsil", score: 55, grade: "D"},
-  {index: "S035", name: "Judith Ayensu Nyarko", score: 55, grade: "D"},
-  {index: "S036", name: "Mensah Vanessa", score: 50, grade: "D"},
-  {index: "S037", name: "Portia Gbadago", score: 50, grade: "D"},
-  {index: "S038", name: "Emmanuel Kwabena Aboagye", score: 50, grade: "D"},
-  {index: "S039", name: "Koomson Abigail", score: 50, grade: "D"},
-  {index: "S040", name: "Afful Oforiwaa Princess", score: 45, grade: "E"},
-  {index: "S041", name: "Aggrey Micheal Justice", score: 45, grade: "E"},
-  {index: "S042", name: "Clara Asante", score: 30, grade: "F"},
+  {index: "S003", name: "Ernest Aboagye", score: 100, grade: "A"},
+  {index: "S004", name: "Yankson Ekow Joseph", score: 100, grade: "A"},
+  {index: "S005", name: "Sameulla Abrokwah", score: 90, grade: "A"},
+  {index: "S006", name: "Emelia Appiah Book", score: 90, grade: "A"},
+  {index: "S007", name: "Kofihe Maureen Boadzohi", score: 85, grade: "A"},
+  {index: "S008", name: "Nimfa Gifty Owusua", score: 85, grade: "A"},
+  {index: "S009", name: "Agyekum Kofi Papa Bennie", score: 85, grade: "A"},
+  {index: "S010", name: "Mensah Awefa Jimenyo", score: 85, grade: "A"},
+  {index: "S011", name: "Stepahny Armah", score: 85, grade: "A"},
+  {index: "S012", name: "Benedicta Abrokwah", score: 85, grade: "A"},
+  {index: "S013", name: "Nicky Nana Aba Yeboah", score: 85, grade: "A"},
+  {index: "S014", name: "Ayim Obed Osarfo Antwi", score: 80, grade: "B"},
+  {index: "S015", name: "Loretta Adwoa Akosah Afful", score: 80, grade: "B"},
+  {index: "S016", name: "Zakaria Adam", score: 80, grade: "B"},
+  {index: "S017", name: "Kelvin Essandoh", score: 75, grade: "B"},
+  {index: "S018", name: "Kyei Prince", score: 75, grade: "B"},
+  {index: "S019", name: "Polycarp Oseu Ahiable", score: 75, grade: "B"},
+  {index: "S020", name: "Ennison Daniel", score: 75, grade: "B"},
+  {index: "S021", name: "Danful Gifty", score: 70, grade: "B"},
+  {index: "S022", name: "Money Otoo-Kontoh Godwin", score: 70, grade: "B"},
+  {index: "S023", name: "Charles Kweku Ashiatur", score: 70, grade: "B"},
+  {index: "S024", name: "Adams Jack", score: 70, grade: "B"},
+  {index: "S025", name: "Mavis Fayah Chris Agyei", score: 70, grade: "B"},
+  {index: "S026", name: "Angela Larbi", score: 65, grade: "C"},
+  {index: "S027", name: "Mavis Nkansah", score: 65, grade: "C"},
+  {index: "S028", name: "Kelvin Antwi", score: 65, grade: "C"},
+  {index: "S029", name: "Angelo Ashalleyb", score: 65, grade: "C"},
+  {index: "S030", name: "Abekah Josephine", score: 60, grade: "C"},
+  {index: "S031", name: "Michael Akomani", score: 60, grade: "C"},
+  {index: "S032", name: "Darko Angela", score: 60, grade: "C"},
+  {index: "S033", name: "Nkansah Seth", score: 60, grade: "C"},
+  {index: "S034", name: "Majah Clement Nilimocha", score: 60, grade: "C"},
+  {index: "S035", name: "Promise Portia", score: 55, grade: "D"},
+  {index: "S036", name: "Marietta Paintsil", score: 55, grade: "D"},
+  {index: "S037", name: "Judith Ayensu Nyarko", score: 55, grade: "D"},
+  {index: "S038", name: "Mensah Vanessa", score: 50, grade: "D"},
+  {index: "S039", name: "Portia Gbadago", score: 50, grade: "D"},
+  {index: "S040", name: "Emmanuel Kwabena Aboagye", score: 50, grade: "D"},
+  {index: "S041", name: "Koomson Abigail", score: 50, grade: "D"},
+  {index: "S042", name: "Afful Oforiwaa Princess", score: 45, grade: "E"},
+  {index: "S043", name: "Aggrey Micheal Justice", score: 45, grade: "E"},
+  {index: "S044", name: "Clara Asante", score: 30, grade: "F"}
 ];
 
-// Sort descending
+// ===== SORT & ASSIGN POSITION =====
 students.sort((a,b) => b.score - a.score);
-
-// Assign position
 let currentPos = 1;
 let lastScore = null;
-students.forEach((s, index) => {
-    if(s.score !== lastScore) currentPos = index + 1;
-    lastScore = s.score;
-    s.position = currentPos;
+students.forEach((s,index)=>{
+  if(s.score !== lastScore) currentPos = index + 1;
+  lastScore = s.score;
+  s.position = currentPos;
 });
 
+// ===== CHECK SCORE FUNCTION =====
 function checkScore() {
-    const input = document.getElementById("indexInput").value.trim().toUpperCase();
-    const student = students.find(s => s.index === input);
-    const resultDiv = document.getElementById("result");
+  const input = document.getElementById("indexInput").value.trim().toUpperCase();
+  const student = students.find(s => s.index === input);
+  const resultDiv = document.getElementById("result");
 
-    if(student) {
-        let medal = "";
-        if(student.position === 1) medal = '<span class="medal gold">🥇</span>';
-        else if(student.position === 2) medal = '<span class="medal silver">🥈</span>';
-        else if(student.position === 3) medal = '<span class="medal bronze">🥉</span>';
+  if(student){
+    let medal="";
+    if(student.position === 1) medal = '<span class="medal gold">🥇</span>';
+    else if(student.position === 2) medal = '<span class="medal silver">🥈</span>';
+    else if(student.position === 3) medal = '<span class="medal bronze">🥉</span>';
 
-        resultDiv.innerHTML = `
-            <div class="card">
-                <h2>${student.name}'s Social Studies Result</h2>
-                <table>
-                    <tr><th>Index</th><td>${student.index}</td></tr>
-                    <tr><th>Subject</th><td>Social Studies</td></tr>
-                    <tr><th>Score</th><td>${student.score}</td></tr>
-                    <tr><th>Grade</th><td class="${student.grade}">${student.grade}</td></tr>
-                    <tr><th>Position</th><td>${medal} ${student.position}</td></tr>
-                </table>
-            </div>
-        `;
-    } else {
-        resultDiv.innerHTML = `<div id="error">❌ Index not found. Check again!</div>`;
-    }
+    resultDiv.innerHTML=`
+      <div class="card">
+        <h2>${student.name}'s Social Studies Result</h2>
+        <table>
+          <tr><th>Index</th><td>${student.index}</td></tr>
+          <tr><th>Subject</th><td>Social Studies</td></tr>
+          <tr><th>Score</th><td>${student.score}</td></tr>
+          <tr><th>Grade</th><td class="${student.grade}">${student.grade}</td></tr>
+          <tr><th>Position</th><td>${medal} ${student.position}</td></tr>
+        </table>
+      </div>`;
+  }else{
+    resultDiv.innerHTML = '<div id="error">❌ Index not found. Check again!</div>';
+  }
 }
 </script>
 
